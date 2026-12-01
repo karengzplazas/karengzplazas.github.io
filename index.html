@@ -180,8 +180,8 @@ a:hover{color:var(--primary-dark)}
     }
 
     .hero-photo{
-      width:150px;
-      height:150px;
+      width:190px;
+      height:190px;
       border-radius:50%;
       overflow:hidden;
       border:4px solid rgba(255,255,255,0.18);
@@ -192,6 +192,7 @@ a:hover{color:var(--primary-dark)}
       width:100%;
       height:100%;
       object-fit:cover;
+      object-position: 50% 20%;
       display:block
     }
 
@@ -514,6 +515,107 @@ a:hover{color:var(--primary-dark)}
   border-color: var(--whatsapp) !important;
   color: #ffffff !important;
 }
+/* ===== 1. DEGRADADO AZUL DEL HERO ===== */
+header, .hero {
+  background: linear-gradient(135deg, #0B4F9E 0%, #0E7AD6 50%, #2AA5F0 100%) !important;
+}
+
+/* ===== 2. BOTÓN AMARILLO CON BRILLITO ===== */
+.btn-primary {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #FACC15 !important;
+  background-color: #FACC15 !important;
+  color: #1E293B !important;
+  border: none !important;
+  box-shadow: 0 8px 25px rgba(250, 204, 21, 0.45) !important;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+/* ===== 3. BOTÓN VER GITHUB DE CRISTAL - SOLO EN LO AZUL ===== */
+header .btn-outline, .hero .btn-outline {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  color: white !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+header .btn-outline:hover, .hero .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.30) !important;
+}
+
+/* ===== 4. BOTÓN AGENDAR LLAMADA - EN LO CLARITO ===== */
+.cta .btn-outline {
+  background: white !important;
+  color: #0B4F9E !important;
+  border: 2px solid #0B4F9E !important;
+  box-shadow: 0 8px 20px rgba(11, 79, 158, 0.15) !important;
+}
+
+/* ===== 5. AZUL MÁS AMPLIO EN TODA LA PARTE CLARA ===== */
+body {
+  background-color: #DCEEFF !important;
+}
+
+#about, #services, #projects, #contact {
+  background-color: #D6EAFB !important;
+  background-image:
+    radial-gradient(circle, rgba(14, 122, 214, 0.35) 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(42, 165, 240, 0.30) 1.5px, transparent 2px),
+    radial-gradient(circle at 10% 15%, rgba(14, 122, 214, 0.25) 0, transparent 40%),
+    radial-gradient(circle at 90% 20%, rgba(42, 165, 240, 0.25) 0, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(14, 122, 214, 0.22) 0, transparent 40%),
+    radial-gradient(circle at 15% 90%, rgba(42, 165, 240, 0.22) 0, transparent 40%) !important;
+  background-size: 90px 90px, 60px 60px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important;
+  background-position: 0 0, 30px 30px, 0 0, 0 0, 0 0, 0 0 !important;
+  margin: 0 !important;
+  padding-top: 40px !important;
+  padding-bottom: 40px !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* ===== 6. TARJETAS DE CRISTAL PARA QUE SE VEA EL AZUL ===== */
+#about > div, #about .cta,
+#services .card, #services [class*="card"],
+#projects .card, #projects [class*="card"],
+#contact .cta {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 10px 30px rgba(11, 79, 158, 0.12) !important;
+}
+/* ===== ICONOS DEL PROCESO CENTRADOS Y BONITOS ===== */
+.step-icon {
+  width: 64px !important;
+  height: 64px !important;
+  margin: 0 auto 16px auto !important;
+  background: linear-gradient(135deg, #0B4F9E, #2AA5F0) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 30px !important;
+  box-shadow: 0 8px 20px rgba(11, 79, 158, 0.30) !important;
+}
+
+#diagnostic-call > div > div > div {
+  background: rgba(255, 255, 255, 0.92) !important;
+  text-align: center !important;
+}
   </style>
 </head>
 
@@ -522,7 +624,7 @@ a:hover{color:var(--primary-dark)}
     <div class="inner">
       <a href="#" class="brand">Karen Gómez P.</a>
       
-      <div class="links" id="navLinks" aria-hidden="false">
+               <div class="links" id="navLinks" aria-hidden="false">
         <a href="#about" id="nav-about">Sobre mí</a>
         <a href="#services" id="nav-services">Servicios</a>
         <a href="#projects" id="nav-projects">Proyectos</a>
@@ -532,6 +634,9 @@ a:hover{color:var(--primary-dark)}
         </a>
         <a href="https://www.linkedin.com/in/karen-gomez-plazas/" target="_blank" aria-label="LinkedIn">
           <i class="fab fa-linkedin"></i>
+        </a>  
+        <a href="ladatachemist/index.html" title="Ir a LaDataChemist" style="display:flex; align-items:center; justify-content:center; width:38px; height:38px; background:white; border-radius:50%; box-shadow:0 4px 12px rgba(255,111,174,0.40); border:2px solid #FFD6E8; overflow:hidden; padding:4px; flex-shrink:0;">
+          <img src="isotipo.png" alt="LaDataChemist" style="width:100%; height:100%; object-fit:contain;">
         </a>
       </div>
 
@@ -544,8 +649,8 @@ a:hover{color:var(--primary-dark)}
     </div>
   </nav>
 
- <header class="hero" role="banner">
-  <div class="hero-inner">
+ <header class="hero" role="banner" style="padding-bottom: 10px;">
+  <div class="hero-inner" style="padding-bottom: 10px;">
     <div class="hero-photo" aria-hidden="false">
       <img src="Karen.png" alt="Foto de Karen Gómez" id="profilePic">
     </div>
@@ -559,7 +664,7 @@ a:hover{color:var(--primary-dark)}
         Bioestadística • Machine Learning • Química
       </p>
 
-      <div class="hero-cta" style="margin-top: 30px;">
+      <div class="hero-cta" style="margin-top: 30px; transform: translateX(-95px);">
         <a class="btn-primary" id="ctaPrimary" href="#contact">Trabajemos juntos</a>
         <a class="btn-outline" id="ctaSecondary" href="https://github.com/karengzplazas" target="_blank" style="margin-left: 10px;">Ver GitHub</a>
       </div>
@@ -568,10 +673,10 @@ a:hover{color:var(--primary-dark)}
 </header>
 
  <main>
-    <section id="about" aria-labelledby="aboutTitle">
-      <h2 id="aboutTitle">Sobre mí</h2>
+    <section id="about" aria-labelledby="aboutTitle" style="padding-top: 0px; padding-bottom: 0px; margin-top: -20px;">
+      <h2 id="aboutTitle" style="margin-bottom: 10px;">Sobre mí</h2>
 
-      <div class="about-card">
+      <div class="about-card" style="margin-top: 0px;">
         <p id="aboutText1" style="font-size: 1.1rem; line-height: 1.6;">
           <strong>Química con experiencia en análisis de datos y bioestadística aplicada a proyectos reales.</strong> 
           Ayudo a transformar datos científicos en información clara para la toma de decisiones en salud, educación e industria.
@@ -584,7 +689,7 @@ a:hover{color:var(--primary-dark)}
       </div>
     </section>
 
-    <section id="services" aria-labelledby="servicesTitle">
+    <section id="services" aria-labelledby="servicesTitle" style="padding-top: 0px; margin-top: -10px;">
       <h2 id="servicesTitle">Servicios</h2>
 
       <div class="services-grid">
@@ -614,7 +719,7 @@ a:hover{color:var(--primary-dark)}
       </div>
     </section>
 
-    <section id="projects" aria-labelledby="projectsTitle">
+    <section id="projects" aria-labelledby="projectsTitle" style="padding-top: 0px; margin-top: -20px;">
       <h2 id="projectsTitle">Proyectos Destacados</h2>
 
       <div class="projects-grid" role="list">
@@ -673,47 +778,71 @@ a:hover{color:var(--primary-dark)}
             <span style="margin-left:auto;color:var(--muted);font-size:13px">Folium • Análisis espacial</span>
        </div>
    </article>
-</div>
+
+        <article class="project-card" role="listitem" aria-labelledby="p5Title">
+          <div class="project-media" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1400&auto=format&fit=crop" alt="Kimetsu no Yaiba - Tren Infinito">
+          </div>
+          <div class="project-body">
+            <h3 id="p5Title">Kimetsu no Yaiba - Dashboard Tren Infinito</h3>
+            <p id="p5Desc">Dashboard de storytelling con datos de Demon Slayer: personajes, batallas y análisis visual del Tren Infinito.</p>
+          </div>
+          <div class="project-footer">
+            <a class="project-link p-link" href="https://github.com/karengzplazas/demonslayerdash" target="_blank" rel="noopener">Ver proyecto</a>
+            <span style="margin-left:auto;color:var(--muted);font-size:13px">Storytelling • Dashboard</span>
+        </div>
+    </article>
+
+        <article class="project-card" role="listitem" aria-labelledby="p6Title">
+          <div class="project-media" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1400&auto=format&fit=crop" alt="Torre Becas para la Vida">
+          </div>
+          <div class="project-body">
+            <h3 id="p6Title">Torre - Becas para la Vida</h3>
+            <p id="p6Desc">Proyecto web académico sobre fundamentos: estructura, contenido y presentación interactiva.</p>
+          </div>
+          <div class="project-footer">
+            <a class="project-link p-link" href="https://karengzplazas.github.io/torre-fundamentos/" target="_blank" rel="noopener">Ver proyecto</a>
+            <span style="margin-left:auto;color:var(--muted);font-size:13px">Proyecto Académico • Web</span>
+          </div>
+      </article>
+  </div>
 
 </section>
-    <section id="diagnostic-call" style="background-color: #f8f9fa; padding: 80px 20px; text-align: center; border-top: 1px solid #eee;">
-  <div style="max-width: 800px; margin: 0 auto;">
+   <section id="diagnostic-call" style="padding: 0px 20px 0px 20px; margin-top: -15px; text-align: center;">
+  <div style="max-width: 1100px; margin: 0 auto;">
     <span id="diagStep" style="color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px;"></span>
     <h2 id="diagTitle" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 15px 0;"></h2>
-    <p id="diagDesc" style="font-size: 1.15rem; color: #555; margin-bottom: 30px; line-height: 1.6;"></p>
-    
-    <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: inline-block; border: 1px solid #eee;">
-      <p id="diagPrice" style="font-size: 2rem; font-weight: 700; color: var(--text); margin-bottom: 10px;"></p>
-      <p id="diagNote" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 25px;"></p>
+    <p id="diagDesc" style="font-size: 1.15rem; color: #555; margin-bottom: 15px; line-height: 1.6; max-width: 750px; margin-left: auto; margin-right: auto;"></p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; text-align:center; margin-bottom:20px;">
+      <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+        <div class="step-icon">🔍</div>
+        <h3 id="step1Title" style="margin:15px 0 10px;"></h3>
+        <p id="step1Desc" style="color:#555; margin:0;"></p>
+      </div>
+      <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+        <div class="step-icon">🗺️</div>
+        <h3 id="step2Title" style="margin:15px 0 10px;"></h3>
+        <p id="step2Desc" style="color:#555; margin:0;"></p>
+      </div>
+      <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee;">
+        <div class="step-icon">📊</div>
+        <h3 id="step3Title" style="margin:15px 0 10px;"></h3>
+        <p id="step3Desc" style="color:#555; margin:0;"></p>
+      </div>
+    </div>
 
-      <!-- Bloque del asistente de proyectos -->
-<div style="text-align:center; margin:25px 0;">
-  <h3 style="font-family:'Playfair Display', serif; color:var(--primary-dark); font-size:22px; margin-bottom:14px;">
-    🤖 Asistente de Proyectos
-  </h3>
-  <a href="https://karengzplazas-bot-karen.streamlit.app" target="_blank" 
-     style="display:inline-block; padding:12px 28px; background-color:var(--primary); 
-            color:white; font-weight:600; border-radius:30px; text-decoration:none; 
-            box-shadow:0 6px 16px rgba(0,119,182,0.25); transition:all 0.25s ease;">
-    🚀 Probar el Asistente de Proyectos
-  </a>
-</div>
-
-      <!-- Botón de WhatsApp -->
-      <a
-        href="https://wa.me/573007260562?text=Hola%20Karen,%20me%20interesa%20agendar%20el%20Diagnóstico%20de%20Estrategia%20Analítica."
-        id="diagBtn"
-        class="btn-whatsapp btn-whatsapp-pulse"
-        target="_blank"
-        rel="noopener"
-      >
-        <i class="fa-brands fa-whatsapp"></i>
-        Escríbeme por WhatsApp
-      </a>
+    <div style="background: white; padding: 35px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee; max-width: 700px; margin: 0 auto;">
+      <h3 id="assistantTitle" style="font-family:'Playfair Display', serif; color:var(--primary-dark); font-size:22px; margin:0 0 8px;"></h3>
+      <p id="diagNote" style="font-size: 0.9rem; color: var(--muted); margin: 0 0 25px;"></p>
+      <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+        <a id="assistantBtn" href="https://karengzplazas-bot-karen.streamlit.app" target="_blank" rel="noopener" style="display:inline-block; padding:12px 28px; background-color:var(--primary); color:white; font-weight:600; border-radius:30px; text-decoration:none;"></a>
+        <a href="https://wa.me/573007260562?text=Hola%20Karen,%20me%20interesa%20agendar%20el%20Diagn%C3%B3stico%20de%20Estrategia%20Anal%C3%ADtica." id="diagBtn" class="btn-whatsapp btn-whatsapp-pulse" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; padding:12px 28px; background:#25D366; color:white; font-weight:600; border-radius:30px; text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> Agendar por WhatsApp</a>
+      </div>
     </div>
   </div>
 </section>
-    <section id="contact" aria-labelledby="contactTitle">
+    <section id="contact" aria-labelledby="contactTitle" style="padding-top: 0px; margin-top: -20px;">
       <h2 id="contactTitle">Contacto</h2>
 
       <div class="cta">
@@ -728,9 +857,6 @@ a:hover{color:var(--primary-dark)}
           </button>
         </div>
 
-        <p style="margin-top:20px; color:var(--muted)">
-          Email: <a href="mailto:Karengzplazas@gmail.com" style="color:var(--primary)">Karengzplazas@gmail.com</a>
-        </p>
       </div>
     </section>
 
@@ -866,17 +992,25 @@ const translations = {
     service2Title: "Bioestadística", service2Desc: "Diseño experimental y análisis de estudios de salud.",
     service3Title: "Gestión de Datos", service3Desc: "ETL, SQL y pipelines reproducibles.",
     service4Title: "Capacitaciones", service4Desc: "Talleres prácticos en Python y visualización.",
-    diagStep: "Paso 1: Análisis Inicial",
-    diagTitle: "Diagnóstico de Estrategia Analítica",
-    diagDesc: "Analicemos la viabilidad de sus datos y definamos una hoja de ruta técnica clara antes de iniciar su proyecto.",
-    diagPrice: "Consultoría de Viabilidad",
+    diagTitle: "De tus datos a una decisión clara",
+    diagDesc: "Un proceso simple y transparente antes de iniciar tu proyecto. Sin humo y sin sorpresas.",
+    diagNote: "Prueba el asistente para describir tu proyecto o escríbeme directo.",
+    assistantTitle: "🤖 Asistente de Proyectos",
+    assistantBtn: "🚀 Probar el Asistente de Proyectos",
     diagBtn: "Agendar por WhatsApp",
-    diagNote: "*Evaluación técnica personalizada para su proyecto.",
+    step1Title: "1. Diagnóstico",
+    step1Desc: "Analizamos la viabilidad de tus datos y qué se puede lograr realmente con ellos.",
+    step2Title: "2. Hoja de ruta",
+    step2Desc: "Definimos alcance, entregables, tiempos y herramientas. Sabes exactamente qué vas a recibir.",
+    step3Title: "3. Entrega",
+    step3Desc: "Dashboard, análisis o modelo documentado, reproducible y fácil de explicar a tu equipo.",
     projectsTitle: "Proyectos Destacados", pLink: "Ver proyecto", 
     p1Desc: "Análisis predictivo para factores de supervivencia usando ML.",
     p2Desc: "Modelo para predecir abandono y optimización de retención.",
     p3Desc: "Análisis de mercado de autos usados y modelo de compra-venta.",
     p4Desc: "Estudio y visualizaciones para políticas públicas basadas en datos.",
+    p5Desc: "Dashboard de storytelling con datos de Demon Slayer: personajes, batallas y análisis visual del Tren Infinito.",
+    p6Desc: "Proyecto web académico sobre fundamentos: estructura, contenido y presentación interactiva.",
     contactTitle: "Contacto", contactLead: "¿Listo para transformar datos en decisión? Escríbeme.",
     btnMail: "Enviar correo", btnCall: "Agendar llamada", modalTitle: "Agendar una llamada",
     labelName: "Nombre", labelPhone: "Teléfono", labelEmail: "Correo", labelMsg: "Mensaje", btnSubmitForm: "Enviar solicitud",
@@ -896,17 +1030,25 @@ const translations = {
     service2Title: "Biostatistics", service2Desc: "Experimental design and health study analysis.",
     service3Title: "Data Management", service3Desc: "ETL, SQL and reproducible pipelines.",
     service4Title: "Training", service4Desc: "Hands-on Python and visualization workshops.",
-    diagStep: "Step 1: Initial Analysis",
-    diagTitle: "Analytical Strategy Diagnosis",
-    diagDesc: "Let's analyze your data viability and define a clear technical roadmap before starting your project.",
-    diagPrice: "Feasibility Consultancy",
+    diagTitle: "From your data to a clear decision",
+    diagDesc: "A simple and transparent process before starting your project. No fluff, no surprises.",
+    diagNote: "Try the assistant to describe your project or write to me directly.",
+    assistantTitle: "🤖 Project Assistant",
+    assistantBtn: "🚀 Try the Project Assistant",
     diagBtn: "Schedule via WhatsApp",
-    diagNote: "*Personalized technical evaluation for your project.",
+    step1Title: "1. Diagnosis",
+    step1Desc: "We analyze your data viability and what can really be achieved with it.",
+    step2Title: "2. Roadmap",
+    step2Desc: "We define scope, deliverables, timelines and tools. You know exactly what you will receive.",
+    step3Title: "3. Delivery",
+    step3Desc: "Dashboard, analysis or documented model, reproducible and easy to explain to your team.",
     projectsTitle: "Featured Projects", pLink: "View project", 
     p1Desc: "Predictive analysis for survival factors using ML.",
     p2Desc: "Model to predict churn and retention optimization strategy.",
     p3Desc: "Used cars market analysis and buy-sell optimization model.",
     p4Desc: "Study and visualizations for data-driven public policies.",
+    p5Desc: "Storytelling dashboard with Demon Slayer data: characters, battles and visual analysis of the Infinity Train.",
+    p6Desc: "Academic web project on fundamentals: structure, content and interactive presentation.",
     contactTitle: "Contact", contactLead: "Ready to transform data into decisions? Write to me.",
     btnMail: "Send email", btnCall: "Schedule call", modalTitle: "Schedule a call",
     labelName: "Name", labelPhone: "Phone", labelEmail: "Email", labelMsg: "Message", btnSubmitForm: "Send request",

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaDataChemist | Data-ify Your Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Poppins', sans-serif; background: #fff5f8; color: #2d2d2d; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 30px; background: white; position: sticky; top: 0; box-shadow: 0 2px 15px rgba(0,0,0,0.06); z-index: 10; }
+  .nav img { height: 68px; }
+  .nav a { text-decoration: none; color: #e85d8a; font-weight: 600; font-size: 14px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 115px; }
+  #servicios { scroll-margin-top: 30px; }
+  .hero { background: linear-gradient(180deg, #fff5f8 0%, #ffe3ec 30%, #ffb3c8 55%, #ff8fab 78%, #e85d8a 100%); padding: 10px 20px 45px; text-align: center; color: white; position: relative; overflow: hidden; }
+  .fondo-graficas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.28; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' viewBox='0 0 320 220'%3E%3Cpath d='M0 170 L80 130 L160 150 L240 70 L320 90' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M0 190 L80 170 L160 180 L240 130 L320 150' fill='none' stroke='white' stroke-width='2' opacity='0.6'/%3E%3Ccircle cx='240' cy='70' r='6' fill='white'/%3E%3Ccircle cx='80' cy='130' r='5' fill='white'/%3E%3C/svg%3E"); background-size: 320px 220px; }
+  .hero-cascada { max-width: 680px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-logo { position: relative; padding: 0 0 2px; margin-top: -18px; animation: subir 0.8s ease both; }
+  .hero-logo::before { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 760px; height: 240px; background: radial-gradient(ellipse, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,0) 72%); filter: blur(6px); z-index: -1; }
+  .hero-logo img { width: 560px; max-width: 96%; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28)); }
+  .hero-card { background: rgba(255,255,255,0.98); padding: 24px 30px 26px; color: #2d2d2d; border-radius: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.18); position: relative; z-index: 2; animation: subir 0.8s ease both; animation-delay: 0.15s; margin-top: -32px; }
+  .hero-card:hover { transform: translateY(-3px); box-shadow: 0 25px 55px rgba(0,0,0,0.22); }
+  .slogan { position: relative; overflow: hidden; }
+  .slogan::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent); animation: brillo 2.8s infinite; }
+  @keyframes brillo { 0% { left: -80%; } 60%, 100% { left: 130%; } }
+  @keyframes subir { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .destello { position: absolute; font-size: 18px; animation: flotar 2.5s ease-in-out infinite; }
+  .d1 { top: 12px; left: 22px; }
+  .d2 { top: 18px; right: 30px; animation-delay: 0.6s; }
+  .d3 { bottom: 8px; right: 55px; font-size: 14px; animation-delay: 1.1s; }
+  @keyframes flotar { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; } 50% { transform: translateY(-8px) scale(1.2); opacity: 1; } }
+  .hero-card img { width: 300px; max-width: 90%; }
+  .hero-card h1 { font-size: 32px; margin: 10px 0 5px; }
+  .hero-card h1 span { color: #e85d8a; }
+  .slogan { color: #6dbd6a; font-weight: 800; font-size: 20px; letter-spacing: 1px; }
+  .hero-card p { color: #666; font-size: 16px; line-height: 1.6; margin: 14px auto; max-width: 550px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .btn { padding: 14px 26px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .btn-rosa { background: #e85d8a; color: white; box-shadow: 0 8px 20px rgba(232,93,138,0.35); }
+  .btn-blanco { background: white; color: #e85d8a; border: 2px solid #e85d8a; }
+  .redes { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .redes a { display: flex; align-items: center; gap: 7px; text-decoration: none; color: #444; font-size: 13px; font-weight: 600; background: #fff5f8; padding: 8px 14px; border-radius: 20px; }
+  .redes a img { width: 17px !important; height: 17px !important; }
+  .seccion { max-width: 900px; margin: -30px auto 0; padding: 0 20px 40px; position: relative; }
+  .titulo { text-align: center; font-size: 26px; margin: 30px 0 20px; }
+  .titulo span { color: #e85d8a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 8px 25px rgba(0,0,0,0.07); text-align: left; border-top: 4px solid #e85d8a; transition: transform 0.3s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 15px 30px rgba(232,93,138,0.15); }
+  .card:nth-child(2) { border-top-color: #6dbd6a; }
+  .card:nth-child(3) { border-top-color: #ffb703; }
+  .card:nth-child(4) { border-top-color: #7c3aed; }
+  .card .icono { font-size: 32px; }
+  .card h3 { font-size: 17px; margin: 10px 0 6px; }
+  .card p { font-size: 14px; color: #666; line-height: 1.5; }
+  .banner { background: #2d2d2d; color: white; border-radius: 22px; padding: 30px; text-align: center; margin-top: 25px; }
+  .banner h2 { font-size: 22px; }
+  .banner p { color: #ddd; font-size: 15px; margin: 10px 0 20px; }
+  .footer { text-align: center; padding: 20px; font-size: 13px; color: #999; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <img src="logo.png" alt="LaDataChemist">
+    <a href="https://karengzplazas.github.io">← Volver a mi perfil</a>
+  </div>
+     <div class="hero">
+    <div class="fondo-graficas"></div>
+    <div class="hero-cascada">
+      <div class="hero-logo">
+        <img src="logo.png" alt="LaDataChemist">
+        <span class="destello d1">✦</span>
+        <span class="destello d2">✦</span>
+        <span class="destello d3">✦</span>
+      </div>
+
+      <div class="hero-card hero-unica">
+        <div class="slogan">DATA-IFY YOUR LIFE</div>
+        <p><b>Datos claros para tomar mejores decisiones.<br>Para todos, sin complicaciones.</b></p>
+        <div class="btns">
+          <a class="btn btn-rosa" href="https://wa.me/573007260562">💬 Hablar por WhatsApp</a>
+          <a class="btn btn-blanco" href="#servicios">Ver servicios ↓</a>
+        </div>
+        <div class="redes">
+          <a href="https://www.tiktok.com/@ladatachemist" target="_blank">
+            <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok" width="17" height="17" style="width:17px; height:17px;"> @ladatachemist
+          </a>
+          <a href="https://www.pinterest.com/ladatachemist" target="_blank">
+            <img src="https://cdn.simpleicons.org/pinterest/E60023" alt="Pinterest" width="17" height="17" style="width:17px; height:17px;"> @ladatachemist
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="seccion" id="servicios">
+    <h2 class="titulo">¿Qué puedo hacer <span>por ti?</span></h2>
+    <div class="grid">
+      <div class="card"><div class="icono">📊</div><h3>Excel & Google Sheets</h3><p>Organiza y analiza tus datos sin estrés. Hojas que sí se entienden.</p></div>
+      <div class="card"><div class="icono">🐍</div><h3>Python</h3><p>Automatiza lo repetitivo y gana tiempo para lo importante.</p></div>
+      <div class="card"><div class="icono">📈</div><h3>Dashboards</h3><p>Visualiza tus resultados de forma clara y bonita, como en tu flyer.</p></div>
+      <div class="card"><div class="icono">⚡</div><h3>Automatización</h3><p>Deja que los datos trabajen por ti mientras tú creces.</p></div>
+      <div class="card"><div class="icono">🧹</div><h3>Limpieza de Datos</h3><p>Tus datos ordenados, sin duplicados y listos para usar.</p></div>
+      <div class="card"><div class="icono">💡</div><h3>Capacitaciones</h3><p>Aprende a tu ritmo, paso a paso y sin miedo a los datos.</p></div>
+    </div>
+    <div class="banner">
+      <h2>¿Te animas a Data-ificar tu vida? 🧪</h2>
+      <p>Escríbeme y armamos tu primer dashboard, tu automatización o tu análisis.</p>
+      <a class="btn btn-rosa" href="https://wa.me/573007260562">Empezar ahora →</a>
+    </div>
+  </div>
+  <div class="footer">KarenGzPlazas | @LaDataChemist</div>
+</body>
+</html>
